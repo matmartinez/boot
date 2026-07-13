@@ -21,3 +21,8 @@ eval "$(fzf --zsh)"
 eval "$(starship init zsh)"
 
 blocksay "${HOST%%.*}"
+
+# Panic's Nova is opened as `nova <file/dir>`, but zsh's stock completion for
+# the unrelated OpenStack `nova` CLI hijacks `nova <tab>` with bogus subcommands.
+# Override it to complete plain file/directory paths instead.
+compdef _files nova
