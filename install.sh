@@ -339,6 +339,12 @@ main() {
 
       log "Installing tools tap..."
       brew tap matmartinez/tools
+      # Newer Homebrew can require non-official taps to be explicitly trusted
+      # (HOMEBREW_REQUIRE_TAP_TRUST) before it will load their formulae. Trust
+      # ours if this Homebrew is new enough to support the command.
+      if brew trust --help &>/dev/null; then
+        brew trust --tap matmartinez/tools
+      fi
       brew install blocksay
 
       log "Installing shell..."
