@@ -1,0 +1,7 @@
+# Boot: nano settings.
+#
+# Keep only portable settings here — no absolute `include` paths. nano errors
+# on an include whose glob matches nothing, and Homebrew's share/ prefix varies
+# per machine (/opt/homebrew, /usr/local, /home/linuxbrew, ...). So install.sh
+# resolves the prefix at install time and generates ~/.nanorc, which pulls in
+# Homebrew's syntax-highlighting definitions and then includes this file.
